@@ -7,7 +7,7 @@
 // 用户填入的值会成为该 Worker 的 Secret，后续更新不会被覆盖。
 // =============================================================================
 {
-  "name": "openlist-tsworkers",
+  "name": "openlist-worker",
   "main": "src/backend/worker.ts",
 
   // iconv-lite 只有 FTP 驱动在用，而 Workers 没有 TCP socket、FTP 驱动不可用。
@@ -117,13 +117,13 @@
   // 存储绑定
   // ===========================================================================
   //
-  // ▶ 方案 A：KV（默认启用，免费额度大、最通用）
+  // ▶ 方案 A：KV（可选）
   //  "kv_namespaces": [{ "binding": "KV" }],
   //
-  // ▶ 方案 B：D1（关系型，可与 Go 后端共享库）
-  // "d1_databases": [
-  //   { "binding": "DB", "database_name": "openlist", "database_id": "" }
-  // ],
+  // ▶ 方案 B：D1（本 fork 使用现有的生产数据库；keep_vars 不保留资源绑定）
+  "d1_databases": [
+    { "binding": "DB", "database_name": "openlist", "database_id": "81e5a5cf-db0b-4510-9afe-d451473a97ab" }
+  ],
   //
   // ▶ 方案 C：Durable Objects（内置 SQLite，强一致）
   //   注意：DO 需要 migrations，且删除成本高，适合单租户部署。
